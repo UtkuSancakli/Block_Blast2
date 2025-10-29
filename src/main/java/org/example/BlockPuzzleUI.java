@@ -75,6 +75,7 @@ public class BlockPuzzleUI extends JFrame {
                 btn.setPreferredSize(new Dimension(50, 50));
                 btn.setBackground(Color.WHITE);
                 btn.setFocusPainted(false);
+                btn.setContentAreaFilled(false);
                 btn.setBorder(BorderFactory.createLineBorder(Color.LIGHT_GRAY, 1));
                 btn.setOpaque(true);
 
@@ -134,7 +135,6 @@ public class BlockPuzzleUI extends JFrame {
         solveButton.setCursor(new Cursor(Cursor.HAND_CURSOR));
         solveButton.addActionListener(e -> solvePuzzle());
 
-        // Hover effect for solve button
         solveButton.addMouseListener(new MouseAdapter() {
             public void mouseEntered(MouseEvent e) {
                 solveButton.setBackground(new Color(40, 167, 69));
@@ -154,7 +154,6 @@ public class BlockPuzzleUI extends JFrame {
         resetButton.setCursor(new Cursor(Cursor.HAND_CURSOR));
         resetButton.addActionListener(e -> resetBoard());
 
-        // Hover effect for reset button
         resetButton.addMouseListener(new MouseAdapter() {
             public void mouseEntered(MouseEvent e) {
                 resetButton.setBackground(new Color(200, 35, 51));
@@ -198,8 +197,9 @@ public class BlockPuzzleUI extends JFrame {
         for (int i = 0; i < 8; i++) {
             for (int j = 0; j < 8; j++) {
                 if (currentBoard.table[i][j]) {
-                    boardButtons[i][j].setBackground(new Color(59, 130, 246));
-                } else {
+                    boardButtons[i][j].setBackground(Color.LIGHT_GRAY);
+                }
+                else {
                     boardButtons[i][j].setBackground(Color.WHITE);
                 }
             }
@@ -214,14 +214,13 @@ public class BlockPuzzleUI extends JFrame {
         hand[1] = (BlockName) blockSelectors[1].getSelectedItem();
         hand[2] = (BlockName) blockSelectors[2].getSelectedItem();
 
-        // Create a copy of the current board for solving
         Board solveBoard = Main.deepCopyBoard(currentBoard);
 
         Solution sol = Main.findSolution(solveBoard, hand);
 
         if (sol != null) {
             outputArea.append("Solution found!\n\n");
-            outputArea.append(sol.toString() + "\n\n");
+            outputArea.append(sol + "\n\n");
 
             // Apply a solution to the board
             currentBoard.play(sol.mostTopLefts[0], (BlockName) sol.order[0]);
